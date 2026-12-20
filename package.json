@@ -12,7 +12,7 @@
       "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
     }
   },
-  "bin": { "temporalize": "./dist/cli.js" },
+  "bin": { "temporalize": "dist/cli.js" },
   "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
   "scripts": {
     "build": "node scripts/build.mjs",
