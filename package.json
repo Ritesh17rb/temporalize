@@ -1,0 +1,35 @@
+{
+  "name": "temporalize",
+  "version": "0.1.0",
+  "description": "Type-aware codemod from date-fns to the native Temporal API: rewrites calls TypeScript can prove take Temporal values, and inventories the rest.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "bin": { "temporalize": "./dist/cli.js" },
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/temporalize.test.mjs",
+    "check": "npm run typecheck && npm test",
+    "prepack": "npm run build"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "author": "Ritesh",
+  "repository": { "type": "git", "url": "git+https://github.com/Ritesh17rb/temporalize.git" },
+  "homepage": "https://github.com/Ritesh17rb/temporalize#readme",
+  "bugs": { "url": "https://github.com/Ritesh17rb/temporalize/issues" },
+  "keywords": ["temporal", "date-fns", "codemod", "migration", "typescript", "dates", "tc39"],
+  "dependencies": { "typescript": "^6.0.3" },
+  "devDependencies": { "@types/node": "^22.0.0", "date-fns": "^4.1.0", "temporal-polyfill": "^1.0.0", "tsup": "^8.5.1" },
+  "overrides": { "esbuild": "^0.28.2" },
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" }
+}
